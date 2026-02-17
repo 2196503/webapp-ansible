@@ -1,0 +1,293 @@
+2026-02-15 18:02:28,441 p=358509 u=deploy n=ansible WARNING| [WARNING]: Host 'control' is using the discovered Python interpreter at '/usr/bin/python3.13', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
+2026-02-15 18:02:28,448 p=358509 u=deploy n=ansible INFO| control | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.13"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+2026-02-15 18:02:29,316 p=358509 u=deploy n=ansible WARNING| [WARNING]: Host 'srv-web-01' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
+2026-02-15 18:02:29,317 p=358509 u=deploy n=ansible INFO| srv-web-01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.12"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+2026-02-15 18:06:43,997 p=360716 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] *********************************************************************************************************************
+2026-02-15 18:06:44,026 p=360716 u=deploy n=ansible INFO| TASK [Gathering Facts] *************************************************************************************************************************************
+2026-02-15 18:06:49,454 p=360716 u=deploy n=ansible WARNING| [WARNING]: Host 'srv-web-01' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
+2026-02-15 18:06:49,456 p=360716 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-15 18:06:49,494 p=360716 u=deploy n=ansible INFO| TASK [CREATE APACHE CONTAINER] *****************************************************************************************************************************
+2026-02-15 18:06:52,777 p=360716 u=deploy n=ansible ERROR| [ERROR]: Task failed: Module failed: Error connecting: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
+Origin: /home/deploy/codes/ansible/webapp/deploy.yaml:5:7
+
+3   hosts: prod
+4   tasks:
+5     - name: CREATE APACHE CONTAINER
+        ^ column 7
+
+
+2026-02-15 18:06:52,780 p=360716 u=deploy n=ansible INFO| fatal: [srv-web-01]: FAILED! => {"changed": false, "msg": "Error connecting: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))"}
+2026-02-15 18:06:52,784 p=360716 u=deploy n=ansible INFO| PLAY RECAP *************************************************************************************************************************************************
+2026-02-15 18:06:52,785 p=360716 u=deploy n=ansible INFO| srv-web-01                 : ok=1    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-02-15 18:24:23,692 p=369680 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] *********************************************************************************************************************
+2026-02-15 18:24:23,726 p=369680 u=deploy n=ansible INFO| TASK [Gathering Facts] *************************************************************************************************************************************
+2026-02-15 18:24:30,823 p=369680 u=deploy n=ansible WARNING| [WARNING]: Host 'srv-web-01' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
+2026-02-15 18:24:30,826 p=369680 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-15 18:24:30,841 p=369680 u=deploy n=ansible INFO| TASK [INSTALL DEPENDANCES DOCKER] **************************************************************************************************************************
+2026-02-15 18:25:34,570 p=369680 u=deploy n=ansible ERROR| [ERROR]: Task failed: Module failed: Failed to lock apt for exclusive operation: Failed to lock directory /var/lib/apt/lists/: E:Could not open lock file /var/lib/apt/lists/lock - open (13: Permission denied)
+Origin: /home/deploy/codes/ansible/webapp/deploy.yaml:6:7
+
+4   hosts: prod
+5   pre_tasks:
+6     - name: INSTALL DEPENDANCES DOCKER
+        ^ column 7
+
+
+2026-02-15 18:25:34,573 p=369680 u=deploy n=ansible INFO| fatal: [srv-web-01]: FAILED! => {"changed": false, "msg": "Failed to lock apt for exclusive operation: Failed to lock directory /var/lib/apt/lists/: E:Could not open lock file /var/lib/apt/lists/lock - open (13: Permission denied)"}
+2026-02-15 18:25:34,578 p=369680 u=deploy n=ansible INFO| PLAY RECAP *************************************************************************************************************************************************
+2026-02-15 18:25:34,579 p=369680 u=deploy n=ansible INFO| srv-web-01                 : ok=1    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-02-15 18:29:23,648 p=372226 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] *********************************************************************************************************************
+2026-02-15 18:29:23,676 p=372226 u=deploy n=ansible INFO| TASK [Gathering Facts] *************************************************************************************************************************************
+2026-02-15 18:29:25,928 p=372226 u=deploy n=ansible WARNING| [WARNING]: Host 'srv-web-01' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
+2026-02-15 18:29:25,930 p=372226 u=deploy n=ansible ERROR| [ERROR]: Task failed: Missing sudo password
+
+2026-02-15 18:29:25,932 p=372226 u=deploy n=ansible INFO| fatal: [srv-web-01]: FAILED! => {"changed": false, "msg": "Task failed: Missing sudo password"}
+2026-02-15 18:29:25,936 p=372226 u=deploy n=ansible INFO| PLAY RECAP *************************************************************************************************************************************************
+2026-02-15 18:29:25,936 p=372226 u=deploy n=ansible INFO| srv-web-01                 : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-02-15 18:33:23,752 p=374261 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] *********************************************************************************************************************
+2026-02-15 18:33:23,784 p=374261 u=deploy n=ansible INFO| TASK [Gathering Facts] *************************************************************************************************************************************
+2026-02-15 18:33:29,663 p=374261 u=deploy n=ansible WARNING| [WARNING]: Host 'srv-web-01' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
+2026-02-15 18:33:29,665 p=374261 u=deploy n=ansible ERROR| [ERROR]: Task failed: Incorrect sudo password
+
+2026-02-15 18:33:29,668 p=374261 u=deploy n=ansible INFO| fatal: [srv-web-01]: FAILED! => {"changed": false, "msg": "Task failed: Incorrect sudo password"}
+2026-02-15 18:33:29,674 p=374261 u=deploy n=ansible INFO| PLAY RECAP *************************************************************************************************************************************************
+2026-02-15 18:33:29,674 p=374261 u=deploy n=ansible INFO| srv-web-01                 : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-02-15 18:36:01,342 p=375593 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] *********************************************************************************************************************
+2026-02-15 18:36:01,365 p=375593 u=deploy n=ansible INFO| TASK [Gathering Facts] *************************************************************************************************************************************
+2026-02-15 18:36:05,545 p=375593 u=deploy n=ansible WARNING| [WARNING]: Host 'srv-web-01' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
+2026-02-15 18:36:05,549 p=375593 u=deploy n=ansible ERROR| [ERROR]: Task failed: Incorrect sudo password
+
+2026-02-15 18:36:05,551 p=375593 u=deploy n=ansible INFO| fatal: [srv-web-01]: FAILED! => {"changed": false, "msg": "Task failed: Incorrect sudo password"}
+2026-02-15 18:36:05,556 p=375593 u=deploy n=ansible INFO| PLAY RECAP *************************************************************************************************************************************************
+2026-02-15 18:36:05,556 p=375593 u=deploy n=ansible INFO| srv-web-01                 : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-02-15 18:36:47,939 p=376032 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] *********************************************************************************************************************
+2026-02-15 18:36:47,966 p=376032 u=deploy n=ansible INFO| TASK [Gathering Facts] *************************************************************************************************************************************
+2026-02-15 18:36:53,609 p=376032 u=deploy n=ansible WARNING| [WARNING]: Host 'srv-web-01' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
+2026-02-15 18:36:53,611 p=376032 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-15 18:36:53,624 p=376032 u=deploy n=ansible INFO| TASK [INSTALL DEPENDANCES DOCKER] **************************************************************************************************************************
+2026-02-15 18:37:17,899 p=376032 u=deploy n=ansible INFO| changed: [srv-web-01]
+2026-02-15 18:37:17,920 p=376032 u=deploy n=ansible INFO| TASK [AJOUT CLE GPG DE DOCKER] *****************************************************************************************************************************
+2026-02-15 18:37:25,324 p=376032 u=deploy n=ansible INFO| changed: [srv-web-01]
+2026-02-15 18:37:25,344 p=376032 u=deploy n=ansible INFO| TASK [AJOUT DEPOT APT DE DOCKER] ***************************************************************************************************************************
+2026-02-15 18:37:37,425 p=376032 u=deploy n=ansible INFO| changed: [srv-web-01]
+2026-02-15 18:37:37,442 p=376032 u=deploy n=ansible INFO| TASK [INSTALL DOCKER] **************************************************************************************************************************************
+2026-02-15 18:38:54,330 p=376032 u=deploy n=ansible INFO| changed: [srv-web-01]
+2026-02-15 18:38:54,354 p=376032 u=deploy n=ansible INFO| TASK [DEMARRE DOCKER] **************************************************************************************************************************************
+2026-02-15 18:38:58,870 p=376032 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-15 18:38:58,879 p=376032 u=deploy n=ansible INFO| PLAY RECAP *************************************************************************************************************************************************
+2026-02-15 18:38:58,880 p=376032 u=deploy n=ansible INFO| srv-web-01                 : ok=6    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-02-15 18:46:52,890 p=381158 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] *********************************************************************************************************************
+2026-02-15 18:46:52,916 p=381158 u=deploy n=ansible INFO| TASK [Gathering Facts] *************************************************************************************************************************************
+2026-02-15 18:46:59,112 p=381158 u=deploy n=ansible WARNING| [WARNING]: Host 'srv-web-01' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
+2026-02-15 18:46:59,114 p=381158 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-15 18:46:59,129 p=381158 u=deploy n=ansible INFO| TASK [Create Apache container] *****************************************************************************************************************************
+2026-02-15 18:47:27,687 p=381158 u=deploy n=ansible INFO| changed: [srv-web-01]
+2026-02-15 18:47:27,697 p=381158 u=deploy n=ansible INFO| PLAY RECAP *************************************************************************************************************************************************
+2026-02-15 18:47:27,697 p=381158 u=deploy n=ansible INFO| srv-web-01                 : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-02-16 18:13:30,933 p=478498 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] *****************************************
+2026-02-16 18:13:30,982 p=478498 u=deploy n=ansible INFO| TASK [Gathering Facts] *********************************************************
+2026-02-16 18:13:47,782 p=478498 u=deploy n=ansible WARNING| [WARNING]: Host 'srv-web-01' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
+2026-02-16 18:13:47,783 p=478498 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-16 18:13:47,799 p=478498 u=deploy n=ansible INFO| TASK [INSTALL DEPENDANCES DOCKER] **********************************************
+2026-02-16 18:19:30,293 p=478498 u=deploy n=ansible ERROR| [ERROR]: User interrupted execution
+
+2026-02-16 18:19:39,578 p=481841 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] ****************************************************************************************************
+2026-02-16 18:19:39,603 p=481841 u=deploy n=ansible INFO| TASK [Gathering Facts] ********************************************************************************************************************
+2026-02-16 18:19:57,540 p=481841 u=deploy n=ansible WARNING| [WARNING]: Host 'srv-web-01' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
+2026-02-16 18:19:57,543 p=481841 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-16 18:19:57,565 p=481841 u=deploy n=ansible INFO| TASK [INSTALL DEPENDANCES DOCKER] *********************************************************************************************************
+2026-02-16 18:50:38,249 p=481841 u=deploy n=ansible WARNING| [WARNING]: Failed to update cache after 1 retries due to , retrying
+
+2026-02-16 18:50:38,250 p=481841 u=deploy n=ansible WARNING| [WARNING]: Sleeping for 2 seconds, before attempting to refresh the cache again
+
+2026-02-16 18:50:38,251 p=481841 u=deploy n=ansible WARNING| [WARNING]: Failed to update cache after 2 retries due to , retrying
+
+2026-02-16 18:50:38,251 p=481841 u=deploy n=ansible WARNING| [WARNING]: Sleeping for 3 seconds, before attempting to refresh the cache again
+
+2026-02-16 18:50:38,252 p=481841 u=deploy n=ansible WARNING| [WARNING]: Failed to update cache after 3 retries due to , retrying
+
+2026-02-16 18:50:38,252 p=481841 u=deploy n=ansible WARNING| [WARNING]: Sleeping for 5 seconds, before attempting to refresh the cache again
+
+2026-02-16 18:50:38,252 p=481841 u=deploy n=ansible WARNING| [WARNING]: Failed to update cache after 4 retries due to , retrying
+
+2026-02-16 18:50:38,253 p=481841 u=deploy n=ansible WARNING| [WARNING]: Sleeping for 9 seconds, before attempting to refresh the cache again
+
+2026-02-16 18:50:38,253 p=481841 u=deploy n=ansible WARNING| [WARNING]: Failed to update cache after 5 retries due to , retrying
+
+2026-02-16 18:50:38,253 p=481841 u=deploy n=ansible WARNING| [WARNING]: Sleeping for 13 seconds, before attempting to refresh the cache again
+
+2026-02-16 18:50:38,254 p=481841 u=deploy n=ansible ERROR| [ERROR]: Task failed: Module failed: Failed to update apt cache after 5 retries: 
+Origin: /home/deploy/codes/ansible/webapp/deploy.yaml:9:7
+
+7    # ansible_sudo_pass: ubuntusd # Mettre votre mot de passe de deploy
+8   pre_tasks:
+9     - name: INSTALL DEPENDANCES DOCKER
+        ^ column 7
+
+
+2026-02-16 18:50:38,256 p=481841 u=deploy n=ansible INFO| fatal: [srv-web-01]: FAILED! => {"changed": false, "msg": "Failed to update apt cache after 5 retries: "}
+2026-02-16 18:50:38,259 p=481841 u=deploy n=ansible INFO| PLAY RECAP ********************************************************************************************************************************
+2026-02-16 18:50:38,260 p=481841 u=deploy n=ansible INFO| srv-web-01                 : ok=1    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-02-16 19:53:04,949 p=531893 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] ****************************************************************************************************
+2026-02-16 19:53:04,986 p=531893 u=deploy n=ansible INFO| TASK [Gathering Facts] ********************************************************************************************************************
+2026-02-16 19:53:21,745 p=531893 u=deploy n=ansible WARNING| [WARNING]: Host 'srv-web-01' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
+2026-02-16 19:53:21,747 p=531893 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-16 19:53:21,801 p=531893 u=deploy n=ansible INFO| TASK [INSTALL DEPENDANCES DOCKER] *********************************************************************************************************
+2026-02-16 20:02:14,409 p=536798 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] ********************************************************************************************************************
+2026-02-16 20:02:14,426 p=536798 u=deploy n=ansible INFO| TASK [Gathering Facts] ************************************************************************************************************************************
+2026-02-16 20:02:28,341 p=531893 u=deploy n=ansible ERROR| [ERROR]: User interrupted execution
+
+2026-02-16 20:02:30,173 p=536798 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-16 20:02:30,184 p=536798 u=deploy n=ansible INFO| TASK [INSTALL DEPENDANCES DOCKER] *************************************************************************************************************************
+2026-02-16 20:07:57,129 p=539840 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] ****************************************************************************************************
+2026-02-16 20:07:57,160 p=539840 u=deploy n=ansible INFO| TASK [Gathering Facts] ********************************************************************************************************************
+2026-02-16 20:08:13,629 p=539840 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-16 20:08:13,647 p=539840 u=deploy n=ansible INFO| TASK [INSTALL DEPENDANCES DOCKER] *********************************************************************************************************
+2026-02-16 20:08:36,223 p=536798 u=deploy n=ansible WARNING| [WARNING]: Failed to update cache after 1 retries due to , retrying
+
+2026-02-16 20:08:36,225 p=536798 u=deploy n=ansible WARNING| [WARNING]: Sleeping for 1 seconds, before attempting to refresh the cache again
+
+2026-02-16 20:08:36,227 p=536798 u=deploy n=ansible ERROR| [ERROR]: Task failed: Module failed: Failed to lock apt for exclusive operation: Failed to lock directory /var/lib/apt/lists/: E:Could not get lock /var/lib/apt/lists/lock. It is held by process 7515 (python3.12)
+Origin: /home/deploy/codes/ansible/webapp/deploy.yaml:7:7
+
+5   become: true  
+6   pre_tasks:
+7     - name: INSTALL DEPENDANCES DOCKER
+        ^ column 7
+
+
+2026-02-16 20:08:36,229 p=536798 u=deploy n=ansible INFO| fatal: [srv-web-01]: FAILED! => {"changed": false, "msg": "Failed to lock apt for exclusive operation: Failed to lock directory /var/lib/apt/lists/: E:Could not get lock /var/lib/apt/lists/lock. It is held by process 7515 (python3.12)"}
+2026-02-16 20:08:36,234 p=536798 u=deploy n=ansible INFO| PLAY RECAP ************************************************************************************************************************************************
+2026-02-16 20:08:36,236 p=536798 u=deploy n=ansible INFO| srv-web-01                 : ok=1    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-02-16 20:35:18,785 p=539840 u=deploy n=ansible ERROR| [ERROR]: User interrupted execution
+
+2026-02-16 20:35:43,758 p=554676 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] *********************************************************************************************************************
+2026-02-16 20:35:43,776 p=554676 u=deploy n=ansible INFO| TASK [Gathering Facts] *************************************************************************************************************************************
+2026-02-16 20:35:59,089 p=554676 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-16 20:35:59,102 p=554676 u=deploy n=ansible INFO| TASK [INSTALL DEPENDANCES DOCKER] **************************************************************************************************************************
+2026-02-16 20:42:22,261 p=558333 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] ****************************************************************************************************************************************
+2026-02-16 20:42:22,284 p=558333 u=deploy n=ansible INFO| TASK [Gathering Facts] ********************************************************************************************************************************************************
+2026-02-16 20:42:38,251 p=558333 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-16 20:42:38,267 p=558333 u=deploy n=ansible INFO| TASK [INSTALL DEPENDANCES DOCKER] *********************************************************************************************************************************************
+2026-02-16 20:43:42,093 p=558333 u=deploy n=ansible ERROR| [ERROR]: Task failed: Module failed: Failed to lock apt for exclusive operation: Failed to lock directory /var/lib/apt/lists/: W:Be aware that removing the lock file is not a solution and may break your system., E:Could not get lock /var/lib/apt/lists/lock. It is held by process 7719 (python3.12)
+Origin: /home/deploy/codes/ansible/webapp/deploy.yaml:7:7
+
+5   become: true  
+6   pre_tasks:
+7     - name: INSTALL DEPENDANCES DOCKER
+        ^ column 7
+
+
+2026-02-16 20:43:42,098 p=558333 u=deploy n=ansible INFO| fatal: [srv-web-01]: FAILED! => {"changed": false, "msg": "Failed to lock apt for exclusive operation: Failed to lock directory /var/lib/apt/lists/: W:Be aware that removing the lock file is not a solution and may break your system., E:Could not get lock /var/lib/apt/lists/lock. It is held by process 7719 (python3.12)"}
+2026-02-16 20:43:42,103 p=558333 u=deploy n=ansible INFO| PLAY RECAP ********************************************************************************************************************************************************************
+2026-02-16 20:43:42,104 p=558333 u=deploy n=ansible INFO| srv-web-01                 : ok=1    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-02-16 20:46:02,339 p=554676 u=deploy n=ansible ERROR| [ERROR]: Task failed: Failed to connect to the host via ssh: kex_exchange_identification: read: Connection reset by peer
+Connection reset by 192.168.1.254 port 22
+
+Task failed.
+Origin: /home/deploy/codes/ansible/webapp/deploy.yaml:7:7
+
+5   become: true  
+6   pre_tasks:
+7     - name: INSTALL DEPENDANCES DOCKER
+        ^ column 7
+
+<<< caused by >>>
+
+Failed to connect to the host via ssh: kex_exchange_identification: read: Connection reset by peer
+Connection reset by 192.168.1.254 port 22
+
+
+2026-02-16 20:46:02,342 p=554676 u=deploy n=ansible INFO| fatal: [srv-web-01]: UNREACHABLE! => {"changed": false, "msg": "Task failed: Failed to connect to the host via ssh: kex_exchange_identification: read: Connection reset by peer\r\nConnection reset by 192.168.1.254 port 22", "unreachable": true}
+2026-02-16 20:46:02,348 p=554676 u=deploy n=ansible INFO| PLAY RECAP *************************************************************************************************************************************************
+2026-02-16 20:46:02,348 p=554676 u=deploy n=ansible INFO| srv-web-01                 : ok=1    changed=0    unreachable=1    failed=0    skipped=0    rescued=0    ignored=0   
+2026-02-16 20:50:34,486 p=562790 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] ****************************************************************************************************************************************
+2026-02-16 20:50:34,508 p=562790 u=deploy n=ansible INFO| TASK [Gathering Facts] ********************************************************************************************************************************************************
+2026-02-16 20:50:51,429 p=562790 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-16 20:50:51,448 p=562790 u=deploy n=ansible INFO| TASK [INSTALL DEPENDANCES DOCKER] *********************************************************************************************************************************************
+2026-02-16 21:21:32,298 p=562790 u=deploy n=ansible WARNING| [WARNING]: Failed to update cache after 1 retries due to , retrying
+
+2026-02-16 21:21:32,299 p=562790 u=deploy n=ansible WARNING| [WARNING]: Sleeping for 2 seconds, before attempting to refresh the cache again
+
+2026-02-16 21:21:32,299 p=562790 u=deploy n=ansible WARNING| [WARNING]: Failed to update cache after 2 retries due to , retrying
+
+2026-02-16 21:21:32,300 p=562790 u=deploy n=ansible WARNING| [WARNING]: Sleeping for 3 seconds, before attempting to refresh the cache again
+
+2026-02-16 21:21:32,300 p=562790 u=deploy n=ansible WARNING| [WARNING]: Failed to update cache after 3 retries due to , retrying
+
+2026-02-16 21:21:32,300 p=562790 u=deploy n=ansible WARNING| [WARNING]: Sleeping for 5 seconds, before attempting to refresh the cache again
+
+2026-02-16 21:21:32,300 p=562790 u=deploy n=ansible WARNING| [WARNING]: Failed to update cache after 4 retries due to , retrying
+
+2026-02-16 21:21:32,301 p=562790 u=deploy n=ansible WARNING| [WARNING]: Sleeping for 9 seconds, before attempting to refresh the cache again
+
+2026-02-16 21:21:32,301 p=562790 u=deploy n=ansible WARNING| [WARNING]: Failed to update cache after 5 retries due to , retrying
+
+2026-02-16 21:21:32,302 p=562790 u=deploy n=ansible WARNING| [WARNING]: Sleeping for 13 seconds, before attempting to refresh the cache again
+
+2026-02-16 21:21:32,303 p=562790 u=deploy n=ansible ERROR| [ERROR]: Task failed: Module failed: Failed to update apt cache after 5 retries: 
+Origin: /home/deploy/codes/ansible/webapp/deploy.yaml:7:7
+
+5   become: true  
+6   pre_tasks:
+7     - name: INSTALL DEPENDANCES DOCKER
+        ^ column 7
+
+
+2026-02-16 21:21:32,305 p=562790 u=deploy n=ansible INFO| fatal: [srv-web-01]: FAILED! => {"changed": false, "msg": "Failed to update apt cache after 5 retries: "}
+2026-02-16 21:21:32,308 p=562790 u=deploy n=ansible INFO| PLAY RECAP ********************************************************************************************************************************************************************
+2026-02-16 21:21:32,309 p=562790 u=deploy n=ansible INFO| srv-web-01                 : ok=1    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-02-17 10:46:23,267 p=990644 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] *********************************************************************************************************************
+2026-02-17 10:46:23,292 p=990644 u=deploy n=ansible INFO| TASK [Gathering Facts] *************************************************************************************************************************************
+2026-02-17 10:46:30,916 p=990644 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-17 10:46:30,932 p=990644 u=deploy n=ansible INFO| TASK [INSTALL DEPENDANCES DOCKER] **************************************************************************************************************************
+2026-02-17 10:46:42,044 p=990644 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-17 10:46:42,062 p=990644 u=deploy n=ansible INFO| TASK [AJOUT CLE GPG DE DOCKER] *****************************************************************************************************************************
+2026-02-17 10:46:46,412 p=990644 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-17 10:46:46,431 p=990644 u=deploy n=ansible INFO| TASK [AJOUT DEPOT APT DE DOCKER] ***************************************************************************************************************************
+2026-02-17 10:46:49,394 p=990644 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-17 10:46:49,416 p=990644 u=deploy n=ansible INFO| TASK [INSTALL DOCKER] **************************************************************************************************************************************
+2026-02-17 10:46:58,274 p=990644 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-17 10:46:58,294 p=990644 u=deploy n=ansible INFO| TASK [DEMARRE DOCKER] **************************************************************************************************************************************
+2026-02-17 10:47:01,616 p=990644 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-17 10:47:01,625 p=990644 u=deploy n=ansible INFO| PLAY RECAP *************************************************************************************************************************************************
+2026-02-17 10:47:01,626 p=990644 u=deploy n=ansible INFO| srv-web-01                 : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-02-17 11:15:50,310 p=1005754 u=deploy n=ansible INFO| PLAY [Apache installation avec Docker] ****************************************************************************************************************************************
+2026-02-17 11:15:50,341 p=1005754 u=deploy n=ansible INFO| TASK [Gathering Facts] ********************************************************************************************************************************************************
+2026-02-17 11:15:57,538 p=1005754 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-17 11:15:57,558 p=1005754 u=deploy n=ansible INFO| TASK [INSTALL DEPENDANCES DOCKER] *********************************************************************************************************************************************
+2026-02-17 11:16:06,720 p=1005754 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-17 11:16:06,744 p=1005754 u=deploy n=ansible INFO| TASK [AJOUT CLE GPG DE DOCKER] ************************************************************************************************************************************************
+2026-02-17 11:16:12,156 p=1005754 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-17 11:16:12,176 p=1005754 u=deploy n=ansible INFO| TASK [AJOUT DEPOT APT DE DOCKER] **********************************************************************************************************************************************
+2026-02-17 11:16:15,523 p=1005754 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-17 11:16:15,548 p=1005754 u=deploy n=ansible INFO| TASK [INSTALL DOCKER] *********************************************************************************************************************************************************
+2026-02-17 11:16:25,224 p=1005754 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-17 11:16:25,263 p=1005754 u=deploy n=ansible INFO| TASK [DEMARRE DOCKER] *********************************************************************************************************************************************************
+2026-02-17 11:16:28,608 p=1005754 u=deploy n=ansible INFO| ok: [srv-web-01]
+2026-02-17 11:16:28,615 p=1005754 u=deploy n=ansible INFO| PLAY RECAP ********************************************************************************************************************************************************************
+2026-02-17 11:16:28,616 p=1005754 u=deploy n=ansible INFO| srv-web-01                 : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
